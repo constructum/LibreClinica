@@ -4,7 +4,7 @@
  * For details see: https://libreclinica.org/license
  * copyright (C) 2003 - 2011 Akaza Research
  * copyright (C) 2003 - 2019 OpenClinica
- * copyright (C) 2020 - 2024 LibreClinica
+ * copyright (C) 2020 - 2026 LibreClinica
  */
 package org.akaza.openclinica.control.submit;
 
@@ -108,7 +108,7 @@ public class DownloadRuleSetXmlServlet extends SecureController {
         try {
             ruleSetRules = new RuleAssignmentAccess(currentStudy).rules(ruleSetRuleIds,
                 id -> getRuleSetService().getRuleSetRuleDao().findById(id));
-        } catch (IllegalArgumentException | java.util.NoSuchElementException | org.springframework.security.access.AccessDeniedException e) {
+        } catch (IllegalArgumentException | java.util.NoSuchElementException e) {
             RuleAssignmentAccess.sendFailure(response, e);
             return;
         }

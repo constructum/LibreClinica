@@ -5,7 +5,7 @@
  * For details see: https://libreclinica.org/license
  * copyright (C) 2003 - 2011 Akaza Research
  * copyright (C) 2003 - 2019 OpenClinica
- * copyright (C) 2020 - 2024 LibreClinica
+ * copyright (C) 2020 - 2026 LibreClinica
  */
 package org.akaza.openclinica.control.submit;
 
@@ -69,7 +69,11 @@ public class RunRuleSetServlet extends SecureController {
         RuleSetBean ruleSetBean;
         try {
             ruleSetBean = getRuleSetBean(ruleSetId, ruleId);
-        } catch (IllegalArgumentException | java.util.NoSuchElementException | org.springframework.security.access.AccessDeniedException e) {
+        } catch (RuleAssignmentAccess.NotFoundException e) {
+            addPageMessage(respage.getString(e.getMessageKey()));
+            forwardPage(Page.LIST_RULE_SETS_SERVLET);
+            return;
+        } catch (IllegalArgumentException e) {
             RuleAssignmentAccess.sendFailure(response, e);
             return;
         }
